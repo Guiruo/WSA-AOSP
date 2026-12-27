@@ -1,0 +1,41 @@
+name: Upload Guiruo Pixel package
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download parts and merge
+        run: |
+          mkdir -p pkg && cd pkg
+          cat > urls.txt <<'EOF'
+          https://muse.ai/files/1555532177633047/2045778796088659/y7essiuij4p319mnu58zd9av/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part00
+          https://muse.ai/files/1555532177633047/1191869860056529/tn9y1czx74ffbu5ldp1iarqs/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part01
+          https://muse.ai/files/1555532177633047/3405169999675475/cmmcq3ml0ompd48jnxdhxu31/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part02
+          https://muse.ai/files/1555532177633047/1184120170835139/atbb4ymf077w6710ehdwrifi/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part03
+          https://muse.ai/files/1555532177633047/1510752101001205/y47l70ivdt4fecultean08zy/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part04
+          https://muse.ai/files/1555532177633047/1208064095492091/usglcm7sy243re66j2mcpsr8/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part05
+          https://muse.ai/files/1555532177633047/1554588899877632/6rrodnu8188tmzh1t1z3o4uv/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part06
+          https://muse.ai/files/1555532177633047/2377779889678335/hiws3sah5bdvo6oxi7ptn9e6/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part07
+          https://muse.ai/files/1555532177633047/1537728651750004/648caemzz34etlfl0fvl4fzs/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part08
+          https://muse.ai/files/1555532177633047/29486166351035111/sc7wz897c4b1ayml2mvk8elk/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part09
+          https://muse.ai/files/1555532177633047/1717961766379992/s3x5hzzhv5i0qdtcjgtso8s3/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part10
+          https://muse.ai/files/1555532177633047/1740464000830136/6mle02r2wq4w6c162a6jp0o4/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part11
+          https://muse.ai/files/1555532177633047/1852890172587825/w6rvi1908zjkjhdpdsvbin4v/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part12
+          https://muse.ai/files/1555532177633047/29608673505480563/ojpnil5xsnwvbk2do5m8ea2j/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part13
+          https://muse.ai/files/1555532177633047/1175825995424400/707801ylroh0119viddf49yg/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part14
+          https://muse.ai/files/1555532177633047/1062376313590630/dbfpqpdrq396kvs8vrma4t14/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part15
+          https://muse.ai/files/1555532177633047/1911264436550748/ph5bqv1hah62xibn45nrtcxm/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part16
+          https://muse.ai/files/1555532177633047/1220788283764323/lde232xdd6dumf897r99240c/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part17
+          https://muse.ai/files/1555532177633047/1565164668771493/41vevthiruhww249xjq6bm7u/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part18
+          EOF
+          xargs -P 6 -n 1 curl -fLO < urls.txt
+          cat Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip.part* > Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip
+          ls -l Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip
+          echo "90345a4fbbb5f2121e162802869636acd388050c73ad65f02f394adc1b8708dc  Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip" | sha256sum -c -
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload 20261223.2358-guiruo pkg/Guiruo-Pixel-For-Windows_20261223.2358_GApps.zip --repo Guiruo/WSA-AOSP --clobber
